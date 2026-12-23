@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gregory Aschenbrenner</title>
+<meta name="description" content="Gregory Aschenbrenner, Ph.D. candidate in electrical engineering at the University of Connecticut. Sensing, imaging and measurement in degraded conditions, with a focus on the governing mathematics and numerical methods.">
+<meta property="og:title" content="Gregory Aschenbrenner">
+<meta property="og:description" content="Sensing, imaging and measurement in degraded conditions, and the mathematics behind them.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://gaschenb.github.io/img/hero.jpg">
+<meta property="og:url" content="https://gaschenb.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b3d44">
+<link rel="canonical" href="https://gaschenb.github.io/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Gregory Aschenbrenner","url":"https://gaschenb.github.io/","image":"https://gaschenb.github.io/img/headshot.jpg","jobTitle":"Ph.D. candidate in Electrical Engineering","affiliation":{"@type":"CollegeOrUniversity","name":"University of Connecticut"},"sameAs":["https://github.com/gaschenb","https://scholar.google.com/citations?user=0vqN76YAAAAJ","https://www.linkedin.com/in/gregory-aschenbrenner-ab9751266/"]}</script>
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="style.css">
+<noscript><style>.tex{visibility:visible}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#research">Skip to content</a>
+<header id="top">
+  <nav aria-label="Main">
+    <a href="#research">Research</a><a href="#mathematics">Mathematics</a><a href="#publications">Publications</a><a href="#software">Software</a><a href="#about">About</a><a href="#contact">Contact</a><a href="cv.pdf">CV</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="name">
+  <div class="intro">
+    <div class="who">
+      <img src="img/headshot.jpg" width="400" height="400" alt="Portrait of Gregory Aschenbrenner">
+      <h1 id="name">Gregory Aschenbrenner</h1>
+      <p class="role">Ph.D. candidate, Electrical Engineering<br>University of Connecticut</p>
+    </div>
+    <p>I work primarily on sensing, imaging and measurement in conditions that degrade the data, with a heavy focus on the governing mathematics. I love analysis and numerical methods, and I use them wherever I can.</p>
+    <p class="links"><a href="https://scholar.google.com/citations?user=0vqN76YAAAAJ">Google Scholar</a><a href="https://www.linkedin.com/in/gregory-aschenbrenner-ab9751266/">LinkedIn</a><a href="cv.pdf">CV</a><a href="https://github.com/gaschenb">GitHub</a></p>
+  </div>
+</section>
+
+<section class="band count" aria-labelledby="cnt">
+  <div>
+    <h2 id="cnt">Papers by year</h2>
+    <p class="keyj"><b id="nj"></b> journal articles</p>
+    <p class="keyc"><b id="nc"></b> conference papers</p>
+    <p class="hint">Each block is one paper. Select a block to open it.</p>
+  </div>
+  <div>
+    <div class="years" id="years"></div>
+    <p class="which" id="which" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="band" id="research">
+  <h2>Research</h2>
+
+  <article class="theme" id="planning">
+    <div class="th">
+      <div>
+        <p class="kicker">Underwater metrology</p>
+        <h3>Choosing where to look next</h3>
+        <p>To measure a length on an object seen through turbid water, you reconstruct it in 3D and trace a path over its surface. Turbidity corrupts the reconstruction unevenly, so a few bad stretches of the path can decide the error.</p>
+        <p>We wrap a tube around the path, split it into elements, and predict the uncertainty of each element after a view from any candidate pose. The planner picks the pose that most lowers the conditional value-at-risk, which is the mean over the worst elements instead of over all of them. Augmented reality glasses then show the user where to stand.</p>
+        <p>Across five turbidity levels it reduced the median error 2.2 to 3.2 times as much as an entropy-based planner and 4.3 to 6.2 times as much as random views. It also ran 3.1 to 3.7 times faster than the entropy planner.</p>
+        <p class="ref"><a href="https://doi.org/10.1364/OE.585524">Optics Express 34(3), 2026</a></p>
+      </div>
+      <figure class="tagged">
+        <div class="shot">
+          <img src="img/planning.jpg" width="1440" height="900" alt="A glass tank of cloudy green water on an optical table. A toy fire truck, a toy submarine, a rock and a plant stand behind it. Small white camera outlines float in front of the tank in a five by five grid. A larger green camera outline beside them sends thin green rays through the water to the cab of the truck, where a row of translucent disks along its side shades from teal to orange." loading="lazy">
+          <svg viewBox="0 0 100 62.5" preserveAspectRatio="none" aria-hidden="true"><line x1="80" y1="53.6" x2="80.3" y2="43"/></svg>
+          <span class="tag" style="left:11%;top:15%">starting views</span>
+          <span class="tag" style="left:8.5%;top:62%">next view</span>
+          <span class="tag" style="left:43%;top:43%">turbid water</span>
+          <span class="tag" style="left:80%;top:88.5%">measured path</span>
+        </div>
+        <figcaption>The cameras look through a tank of turbid water at the objects behind it. The path along the truck is split into tube elements colored by risk, from teal to orange, and the planner sends the next view to where it sees the risky end best.</figcaption>
+      </figure>
+    </div>
+    <div class="eqs">
+      <div><div class="tex">j_\tau(\mathbf u)=g_{\mathrm{FOV}}\;\chi_\tau^{2}\;\frac{\sin^{2}\angle(\mathbf v_\tau,\mathbf r_\tau)}{\lVert\mathbf p_\tau-\mathbf c\rVert^{2}}</div><p>How well pose <span class="tex">\mathbf u</span> covers tube <span class="tex">\tau</span>. It rewards a tube that is in view, faces the camera, is close, and is seen from a new direction.</p></div>
+      <div><div class="tex">r_\tau(\mathbf u)=s_\tau\,\bigl(\sigma_\tau^{-2}+j_\tau(\mathbf u)\bigr)^{-1/2}</div><p>Uncertainty of the tube after that view, weighted by how much the length depends on it.</p></div>
+      <div><div class="tex">\operatorname{CVaR}_\alpha(r)=\min_{z}\Bigl\{z+\tfrac{1}{1-\alpha}\,\mathbb E\bigl[(r-z)_+\bigr]\Bigr\}</div><p>The objective is the expected risk over the worst <span class="tex">1-\alpha</span> share of the tubes.</p></div>
+    </div>
+    <div class="lab" id="nbv">
+      <div class="col">
+      <div class="view" id="nbv-view">
+        <canvas id="nbv-c" data-src="img/tank.jpg" role="img" aria-label="The bench seen from above. Cameras look through a tank of turbid water at a toy fire truck that stands behind it. Dots mark the reconstructed points, the candidate camera poses and the views chosen so far."></canvas>
+        <button type="button" class="pin" id="nbv-a" aria-label="Start of the measured path. Drag it, or use the arrow keys, to move it along the truck.">A</button>
+        <button type="button" class="pin" id="nbv-b" aria-label="End of the measured path. Drag it, or use the arrow keys, to move it along the truck.">B</button>
+      </div>
+      <ul class="key">
+        <li><i class="ramp"></i>Uncertainty of points and tubes, low to high</li>
+        <li><i class="ring"></i>Tubes in the tail</li>
+        <li><i class="dot"></i>Candidate poses, brighter where they score higher</li>
+      </ul>
+      <p class="say" id="nbv-say" aria-live="polite"></p>
+      </div>
+      <div class="side">
+        <fieldset class="seg"><legend>Planner</legend>
+          <label><input type="radio" name="nbv-kind" value="cvar" checked><span>CVaR</span></label>
+          <label><input type="radio" name="nbv-kind" value="entropy"><span>Entropy</span></label>
+          <label><input type="radio" name="nbv-kind" value="random"><span>Random</span></label>
+        </fieldset>
+        <div class="row">
+          <label for="nbv-b-range"><span>Views added <output id="nbv-ob" for="nbv-b-range">0</output></span><input id="nbv-b-range" type="range" min="0" max="9" step="1" value="0"></label>
+          <button type="button" class="btn" id="nbv-play">Play</button>
+        </div>
+        <div class="duo">
+          <label for="nbv-ntu"><span>Turbidity <output id="nbv-ontu" for="nbv-ntu">1.00 NTU</output></span><input id="nbv-ntu" type="range" min="0.25" max="4" step="0.25" value="1"></label>
+          <label for="nbv-alpha"><span><span>Tail level <span class="tex">\alpha</span></span> <output id="nbv-oalpha" for="nbv-alpha">0.50</output></span><input id="nbv-alpha" type="range" min="0.5" max="0.9" step="0.05" value="0.5"></label>
+        </div>
+        <figure class="chart"><figcaption><span>Risk in each tube, A to B</span><output id="nbv-cvar"></output></figcaption><canvas id="nbv-risk" role="img" aria-label="Bar chart of the risk in each of the 20 tube elements. The worst ones are orange."></canvas></figure>
+        <figure class="chart"><figcaption><span>Median length error by views added</span></figcaption><canvas id="nbv-err" role="img" aria-label="Line chart of the median length error after each added view, for the three planners."></canvas><p class="read" id="nbv-read"></p></figure>
+      </div>
+      <p class="note">A 2D sketch of the planner, seen from above. The cameras look through the tank at the objects behind it. The entropy planner aims at the noisiest part of the whole scene, and the random planner is averaged over 12 runs. Drag A and B to measure a different path. Point scatter is drawn at three times its size.</p>
+    </div>
+  </article>
+
+  <article class="theme" id="lensless">
+    <div class="th">
+      <div>
+        <p class="kicker">Lensless sensing</p>
+        <h3>Sensing without a lens</h3>
+        <p>Replace the lens with a thin random diffuser and the sensor records a speckle pattern that looks like noise. The diffuser is a fixed scrambling of the light, so the pattern still carries what a classifier needs, in a smaller and cheaper system.</p>
+        <p>In the long-wave infrared, a classifier trained only on clean data averaged 74% accuracy across noise levels with the diffuser system, against 61.5% with a lens.</p>
+        <p class="ref"><a href="https://doi.org/10.1117/1.OE.63.11.111809">Optical Engineering 63(11), 111809, 2024</a><a href="https://doi.org/10.1117/1.OE.63.11.111814">Optical Engineering 63(11), 111814, 2024</a><a href="https://doi.org/10.1117/12.3094995">SPIE 14033, 140330H, 2026</a></p>
+      </div>
+      <div class="eq">
+        <div class="tex">I(\mathbf x)=\Bigl|\,\mathcal P_{z_2}\bigl\{e^{i\varphi}\,\mathcal P_{z_1}\{u_0\}\bigr\}(\mathbf x)\Bigr|^{2}</div>
+        <div class="tex">\mathcal P_z\{u\}=\mathcal F^{-1}\Bigl\{e^{\,iz\sqrt{k^{2}-\lVert\boldsymbol\kappa\rVert^{2}}}\;\mathcal F\{u\}\Bigr\}</div>
+        <p>The field <span class="tex">u_0</span> leaving the object travels to the diffuser, picks up a random phase <span class="tex">\varphi</span>, and travels on to the sensor, which records intensity. <span class="tex">\mathcal P_z</span> is free-space propagation over a distance <span class="tex">z</span>.</p>
+      </div>
+    </div>
+    <div class="lab" id="srpe">
+      <div class="view square"><canvas id="srpe-c" role="img" aria-label="The speckle pattern that the bare sensor records."></canvas></div>
+      <div class="side">
+        <fieldset class="pick"><legend>Object in front of the diffuser</legend>
+          <label><input type="radio" name="srpe-object" data-name="Mug" data-src="img/objects/mug.jpg" checked><img src="img/objects/mug.jpg" width="320" height="320" alt="Mug" loading="lazy"></label>
+          <label><input type="radio" name="srpe-object" data-name="Gear" data-src="img/objects/gear.jpg"><img src="img/objects/gear.jpg" width="320" height="320" alt="Gear" loading="lazy"></label>
+          <label><input type="radio" name="srpe-object" data-name="Camera" data-src="img/objects/camera.jpg"><img src="img/objects/camera.jpg" width="320" height="320" alt="Camera" loading="lazy"></label>
+          <label><input type="radio" name="srpe-object" data-name="Truck" data-src="img/objects/truck.jpg"><img src="img/objects/truck.jpg" width="320" height="320" alt="Toy fire truck" loading="lazy"></label>
+        </fieldset>
+        <label for="srpe-bin"><span>Pixel size <output id="srpe-obin" for="srpe-bin"></output></span><input id="srpe-bin" type="range" min="0" max="5" step="1" value="0"></label>
+        <label for="srpe-shot"><span>Photon shot noise <output id="srpe-oshot" for="srpe-shot"></output></span><input id="srpe-shot" type="range" min="-8" max="-2" step="0.25" value="-6"></label>
+        <label for="srpe-read"><span>Read noise <output id="srpe-oread" for="srpe-read"></output></span><input id="srpe-read" type="range" min="0" max="20" step="0.5" value="1.5"></label>
+        <button type="button" class="btn" id="srpe-new">New diffuser</button>
+        <p class="cap">Match with each stored pattern</p>
+        <ul class="scores" id="srpe-scores"></ul>
+        <p class="say" id="srpe-say"></p>
+      </div>
+      <p class="note">Correlating each capture with a stored pattern stands in for the neural networks used in the papers.</p>
+    </div>
+  </article>
+
+  <article class="theme" id="signals">
+    <div class="th">
+      <div>
+        <p class="kicker">Optical signal detection</p>
+        <h3>Finding a signal in turbid water</h3>
+        <p>Light is a fast way to send data underwater until the water scatters and absorbs it. Beer's law takes the signal down exponentially with distance, and a faster camera has less time to collect what is left.</p>
+        <p>We switch a laser on and off with Gold codes, record it with a lensless sensor at up to 1.1 MHz, and detect the codes with a neural network. Related work does the same job with a polarimetric event camera, which reports changes in brightness instead of frames.</p>
+        <p class="ref"><a href="https://doi.org/10.1016/j.optlaseng.2025.108911">Optics and Lasers in Engineering 188, 2025</a><a href="https://doi.org/10.1364/OE.614921">Optics Express 34(24), 2026</a></p>
+      </div>
+      <div class="eq">
+        <div class="tex">y_n=\Phi\,T_e\,e^{-\alpha d}\,c_n+\varepsilon_n</div>
+        <div class="tex">\rho_k[n]=\frac{\bigl\langle\,\tilde{\mathbf y}_n,\;\tilde{\mathbf g}^{(k)}\bigr\rangle}{\lVert\tilde{\mathbf y}_n\rVert\;\lVert\tilde{\mathbf g}^{(k)}\rVert}</div>
+        <p>Photons counted in frame <span class="tex">n</span> for chip <span class="tex">c_n\in\{0,1\}</span>, with flux <span class="tex">\Phi</span>, exposure <span class="tex">T_e</span> and Beer's coefficient <span class="tex">\alpha</span> over a path <span class="tex">d</span>. Below it, the match of the last seven frames <span class="tex">\mathbf y_n</span> with Gold code <span class="tex">\mathbf g^{(k)}</span>, both with their means removed.</p>
+      </div>
+    </div>
+    <div class="lab rows" id="sig">
+      <div class="view wide">
+        <canvas id="sig-sensor" role="img" aria-label="The current camera frame, a red speckle pattern that brightens and dims with the signal."></canvas>
+        <canvas id="sig-scope" role="img" aria-label="Scrolling traces of the chips sent, the light received in each frame, the match with each code, and the decoded bits."></canvas>
+      </div>
+      <div class="side">
+        <label for="sig-alpha"><span><span>Attenuation <span class="tex">\alpha</span></span> <output id="sig-oalpha" for="sig-alpha"></output></span><input id="sig-alpha" type="range" min="0.0026" max="0.06" step="0.0002" value="0.012"></label>
+        <fieldset class="seg"><legend>Frame rate <output id="sig-orate"></output></legend>
+          <label><input type="radio" name="sig-rate" value="0"><span>18.75 kHz</span></label>
+          <label><input type="radio" name="sig-rate" value="1" checked><span>375 kHz</span></label>
+          <label><input type="radio" name="sig-rate" value="2"><span>550 kHz</span></label>
+          <label><input type="radio" name="sig-rate" value="3"><span>1.1 MHz</span></label>
+        </fieldset>
+        <button type="button" class="btn" id="sig-run">Pause</button>
+        <p class="say" id="sig-say"></p>
+      </div>
+      <p class="note">A sketch that uses the frame rates, exposure times and 152 mm water path of the paper, shown in slow motion. Each bit is sent as one of two length-7 Gold codes. Every frame is summed to one number, and a matched filter stands in for the neural network.</p>
+    </div>
+  </article>
+
+  <article class="theme" id="arrays">
+    <div class="th">
+      <div>
+        <p class="kicker">Integral imaging</p>
+        <h3>Seeing past what is in the way</h3>
+        <p>Many cameras see a scene from slightly different positions. Shift each view by the parallax of one depth and average them. That depth comes into focus, and whatever blocks it smears away. The same average pools the little light that turbid water lets through.</p>
+        <p>I use this for detection in turbid and turbulent water. I also study its limits, such as how finely it resolves depth under noise and how much information survives as conditions get worse.</p>
+        <p class="ref"><a href="https://doi.org/10.1364/OE.583889">Optics Express 34(5), 2026</a><a href="https://doi.org/10.1016/j.optcom.2026.133871">Optics Communications 623, 2027</a><a href="https://doi.org/10.1117/12.3095005">SPIE 14033, 140330J, 2026</a><a href="https://doi.org/10.1117/12.3095012">SPIE 14033, 140330K, 2026</a></p>
+      </div>
+      <div class="eq">
+        <div class="tex">\hat I_z(\mathbf x)=\frac1N\sum_{k=1}^{N} I_k\!\Bigl(\mathbf x+\frac{f}{z}\,\mathbf p_k\Bigr)</div>
+        <p>Reconstruction at depth <span class="tex">z</span> from <span class="tex">N</span> cameras at positions <span class="tex">\mathbf p_k</span> with focal length <span class="tex">f</span>. A point at that depth lands on itself in every shifted view. Anything nearer or farther lands in <span class="tex">N</span> different places.</p>
+      </div>
+    </div>
+    <div class="lab" id="demo">
+      <div class="view stage"><canvas id="water" role="img" aria-label="A simulated underwater scene with a yellow vehicle behind strands of kelp and rocks farther away."></canvas></div>
+      <form class="side" id="ctl" aria-label="Integral imaging controls">
+        <label for="cams"><span>Cameras <output id="ocams" for="cams">35</output></span><input id="cams" type="range" min="0" max="3" step="1" value="3"></label>
+        <label for="depth"><span>Focus depth <output id="odepth" for="depth">3.9 m</output></span><input id="depth" type="range" min="1.6" max="10" step="0.1" value="3.9"></label>
+        <label for="turb"><span>Attenuation <output id="oturb" for="turb">0.12 /m</output></span><input id="turb" type="range" min="0" max="0.6" step="0.01" value="0.12"></label>
+        <label class="tick" for="desc"><input id="desc" type="checkbox" checked><span>Correct for the water</span></label>
+        <p class="say" id="say" aria-live="polite"></p>
+      </form>
+    </div>
+  </article>
+
+  <article class="theme" id="restoration">
+    <div class="th">
+      <div>
+        <p class="kicker">Image restoration</p>
+        <h3>Restoring images, and knowing the limits</h3>
+        <p>If you know how the water formed an image, you can invert it. The catch is noise. The correction grows exponentially with distance, so far regions come back amplified and grainy. And if the parameters of the water are a little wrong, the error from that grows with distance too.</p>
+        <p>I work on physics-informed restoration that estimates the parameters of the water at the same time as the image, including in low light.</p>
+        <p class="ref"><a href="https://doi.org/10.1117/12.3094997">SPIE 14033, 140330I, 2026</a><a href="https://doi.org/10.1117/12.3054462">SPIE 13465, 134651E, 2025</a></p>
+      </div>
+      <div class="eq">
+        <div class="tex">I=J\,e^{-cz}+B_\infty\bigl(1-e^{-cz}\bigr)+n</div>
+        <div class="tex">\hat J-J=\htmlClass{cool}{\underbrace{n\,e^{\hat cz}}_{\text{noise}}}+\htmlClass{warm}{\underbrace{\bigl(J-B_\infty\bigr)\bigl(e^{(\hat c-c)z}-1\bigr)}_{\text{bias}}}</div>
+        <p>The scene <span class="tex">J</span> is attenuated over a distance <span class="tex">z</span>, backscatter <span class="tex">B_\infty</span> fills in, and the sensor adds noise <span class="tex">n</span>. Inverting with an estimate <span class="tex">\hat c</span> leaves two errors. Both grow exponentially with distance.</p>
+      </div>
+    </div>
+    <div class="lab" id="rst">
+      <div class="col">
+        <div class="view" id="rst-view">
+          <canvas id="rst-c" data-scene="img/restore-scene.jpg" data-depth="img/restore-depth.png" role="img" aria-label="An underwater scene of kelp and a rock arch. Left of the divider is the simulated recording. Right of it is the restored image, with noise that grows on the distant rocks."></canvas>
+          <span class="corner l">Recorded</span><span class="corner r">Restored</span>
+          <button type="button" class="split" id="rst-split" aria-label="Divider between the recording and the restored image. Drag it, or use the arrow keys."></button>
+        </div>
+        <p class="say" id="rst-say" aria-live="polite"></p>
+      </div>
+      <div class="side">
+        <label for="rst-att"><span><span>Attenuation <span class="tex">c</span></span> <output id="rst-oc" for="rst-att">0.22 per m</output></span><input id="rst-att" type="range" min="0.05" max="0.5" step="0.01" value="0.22"></label>
+        <label for="rst-light"><span>Light <output id="rst-olight" for="rst-light">32,000 photons</output></span><input id="rst-light" type="range" min="2.5" max="5.5" step="0.25" value="4.5"></label>
+        <label for="rst-miss"><span><span>Estimate <span class="tex">\hat c</span></span> <output id="rst-omiss" for="rst-miss">exact</output></span><input id="rst-miss" type="range" min="-30" max="30" step="2" value="0"></label>
+        <figure class="chart"><figcaption><span>Error by distance, as a share of the scene</span></figcaption><canvas id="rst-err" role="img" aria-label="Chart of the restoration error against distance on a log scale. Dots are the measured error. One line is the error predicted from noise and another the error predicted from bias."></canvas><p class="read" id="rst-read"></p></figure>
+      </div>
+      <p class="note">Dots are the error measured in the restored image, and the lines are the two terms of the second equation. The dashed line marks an error of one third.</p>
+    </div>
+  </article>
+
+  <article class="theme" id="lidar">
+    <div class="th">
+      <div>
+        <p class="kicker">Above water</p>
+        <h3>Lidar-informed 3D reconstruction</h3>
+        <p>Not all of this is underwater. Integral imaging reconstructs a scene one depth plane at a time, and a lidar measures range directly but sparsely. This work uses the lidar to inform the integral imaging reconstruction, for real-time 3D reconstruction and depth estimation.</p>
+        <p class="ref"><a href="https://doi.org/10.1109/JSEN.2026.3749785">IEEE Sensors Journal, 2026</a></p>
+      </div>
+      <figure>
+        <img src="img/lidar.jpg" width="1600" height="1000" alt="A spinning lidar unit between four small cameras on a bar, facing a cylinder, a rock and a box. Rows of colored dots trace where the lidar beams land on the objects and the floor." loading="lazy">
+        <figcaption>A lidar and a four-camera array looking at the same scene.</figcaption>
+      </figure>
+    </div>
+  </article>
+</section>
+
+<section class="band soft" id="mathematics">
+  <h2>Mathematics</h2>
+  <p class="lead">What I enjoy most is the mathematics under all of this. That means measure theory, real and complex analysis, and numerical methods, both proving things about them and putting them to work.</p>
+  <div class="lab rows" id="wave">
+    <div class="view band3"><canvas id="wave-c" role="img" aria-label="A live wave simulation. Flat wavefronts enter from the left, cross a rough slab, and leave as an irregular interference pattern."></canvas></div>
+    <div class="side">
+      <label for="wave-courant"><span><span>Courant number <span class="tex">C</span></span> <output id="wave-oc" for="wave-courant"></output></span><input id="wave-courant" type="range" min="0.3" max="0.8" step="0.005" value="0.6"></label>
+      <label for="wave-rough"><span>Roughness of the screen <output id="wave-or" for="wave-rough"></output></span><input id="wave-rough" type="range" min="0" max="1" step="0.05" value="0.7"></label>
+      <div class="row"><button type="button" class="btn" id="wave-run">Pause</button><button type="button" class="btn" id="wave-reset">Reset</button></div>
+      <p class="say" id="wave-say" aria-live="polite"></p>
+    </div>
+    <p class="note">The 2D wave equation with leapfrog in time and second-order centered differences in space. A plane wave crosses a rough phase screen and breaks into speckle, and the strip on the right is its time-averaged intensity. Click in the field to drop a pulse. Then push <span class="tex">C</span> past <span class="tex">1/\sqrt2</span>.</p>
+  </div>
+  <div class="pillars">
+    <div>
+      <h3>Measure theory and probability</h3>
+      <div class="tex">\frac{\mathrm d\mu^{y}}{\mathrm d\mu_0}(x)=\frac{1}{Z(y)}\exp\bigl(-\Phi(x,y)\bigr)</div>
+      <div class="mini side" id="pm">
+        <canvas id="pm-c" role="img" aria-label="Random curves drawn from a Gaussian process prior. The ones that pass near four data points are bright, and an orange band marks the exact posterior."></canvas>
+        <div class="row">
+          <label for="pm-sigma"><span><span>Observation noise <span class="tex">\sigma</span></span> <output id="pm-o" for="pm-sigma"></output></span><input id="pm-sigma" type="range" min="-1" max="0.3" step="0.05" value="-0.3"></label>
+          <button type="button" class="btn" id="pm-new">New draws</button>
+        </div>
+        <p class="read" id="pm-say" aria-live="polite"></p>
+        <p>Draws from a Gaussian process prior, each shaded by its weight <span class="tex">e^{-\Phi}/Z</span> for four noisy observations. The orange band is the exact posterior.</p>
+      </div>
+      <p>Bayes' rule as a change of measure. The posterior has a density with respect to the prior. Written this way it still holds in function spaces, where there is no Lebesgue measure to lean on. It sits under the samplers in my estimation and inverse problem toolboxes, and risk measures such as CVaR are integrals in the same language.</p>
+    </div>
+    <div>
+      <h3>Real and complex analysis</h3>
+      <div class="tex">\hat u(\boldsymbol\kappa,z)=e^{\,iz\sqrt{k^{2}-\lVert\boldsymbol\kappa\rVert^{2}}}\;\hat u(\boldsymbol\kappa,0)</div>
+      <div class="mini side" id="as">
+        <canvas id="as-c" role="img" aria-label="The intensity of light behind a grating. Bright and dark fringes weave into a repeating carpet as the light travels to the right."></canvas>
+        <label for="as-period"><span>Grating period <output id="as-o" for="as-period"></output></span><input id="as-period" type="range" min="0.5" max="5" step="0.05" value="2.5"></label>
+        <p class="read" id="as-say" aria-live="polite"></p>
+        <p>Intensity behind a grating that is lit from the left, carried forward by the multiplier above.</p>
+      </div>
+      <p>Free-space propagation is a Fourier multiplier. Where the square root is real, a wave keeps its amplitude. Where it turns imaginary, the wave decays, and that is the diffraction limit. Much of Fourier optics is harmonic analysis with units attached.</p>
+    </div>
+    <div>
+      <h3>Numerical analysis</h3>
+      <div class="tex">\sin^{2}\frac{\omega\,\Delta t}{2}=C^{2}\Bigl(\sin^{2}\frac{k_x\Delta x}{2}+\sin^{2}\frac{k_y\Delta x}{2}\Bigr)</div>
+      <div class="mini side" id="vn">
+        <canvas id="vn-c" role="img" aria-label="On the left, a map of the scheme over every wavenumber on the grid, which turns orange in one corner when the scheme is unstable. On the right, its frequency against wavenumber, bending below the exact straight line."></canvas>
+        <label for="vn-courant"><span><span>Courant number <span class="tex">C</span></span> <output id="vn-o" for="vn-courant"></output></span><input id="vn-courant" type="range" min="0.3" max="0.8" step="0.005" value="0.6"></label>
+        <p class="read" id="vn-say" aria-live="polite"></p>
+        <p>On the left, the phase speed of every wavenumber, darker where it lags and orange where it grows. On the right, the frequency along the grid axis in blue and along the diagonal in green, against the exact dashed line.</p>
+      </div>
+      <p>The dispersion relation of the scheme running above, with <span class="tex">C=c\,\Delta t/\Delta x</span>. Every wavenumber has a real frequency only when <span class="tex">C\le 1/\sqrt2</span>. This is a good illustration of consistency, stability and convergence in a numerical method.</p>
+    </div>
+    <div>
+      <h3>Applied numerical methods</h3>
+      <div class="tex">x_\lambda=\sum_i\frac{\sigma_i^{2}}{\sigma_i^{2}+\lambda}\,\frac{\langle u_i,\,y\rangle}{\sigma_i}\,v_i</div>
+      <div class="mini side" id="tk">
+        <canvas id="tk-c" role="img" aria-label="A signal with a box, a triangle and two narrow peaks, its blurred and noisy recording, and the reconstruction. Below them, the singular values, the data and the filter factors against frequency."></canvas>
+        <label for="tk-lambda"><span><span>Regularization <span class="tex">\lambda</span></span> <output id="tk-o" for="tk-lambda"></output></span><input id="tk-lambda" type="range" min="-8" max="0" step="0.25" value="-4"></label>
+        <p class="read" id="tk-say" aria-live="polite"></p>
+        <p>Above, the true signal in white, the blurred and noisy data in gray and the reconstruction in blue. Below, the singular values in white, the data in gray and the filter factors in orange.</p>
+      </div>
+      <p>Tikhonov regularization in the singular basis of the forward operator. An ill-posed problem divides noise by small singular values, and every regularizer is a decision about what to do with them.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="publications">
+  <h2>Publications</h2>
+  <p class="lead">Each picture was rendered for this site to illustrate the idea. None are figures from the papers.</p>
+  <h3>Journal articles</h3>
+  <ol class="pubs" id="j"></ol>
+  <h3>Conference proceedings</h3>
+  <ol class="pubs" id="c"></ol>
+  <h3>Also in proceedings</h3>
+  <p class="sub">These cover the same work as journal articles above, or give an overview of it.</p>
+  <ol class="pubs more" id="m"></ol>
+</section>
+
+<section class="band" id="software">
+  <h2>Software</h2>
+  <p class="lead">I learn an idea best by implementing it myself. These toolboxes are written in Python from the underlying math and physics. Each one comes with a desktop app, and all of the code is on GitHub.</p>
+  <div class="tools" id="tools"></div>
+</section>
+
+<section class="band" id="about">
+  <h2>About</h2>
+  <div class="about">
+    <div>
+      <p>I am a Ph.D. candidate at the University of Connecticut, advised by Prof. Bahram Javidi. I came to optics from mathematics and electrical engineering, and I like problems that need both. That means a physical model, the analysis that says what can be recovered from it, and an experiment to check.</p>
+      <h3>Teaching</h3>
+      <p>Teaching assistant at UConn for Introduction to Fourier Optics (fall 2024 to 2026), Digital Image Processing (spring 2024 to 2026) and Electronic Circuits (fall 2022). I tutored at Windham High School from 2021 to 2023.</p>
+      <h3>Reviewing</h3>
+      <p>Optics Express, Applied Optics, Ocean Engineering, Archives of Computational Methods in Engineering, and Springer Nature.</p>
+    </div>
+    <div>
+      <h3>Education</h3>
+      <ul class="when">
+        <li><span>2023 to now</span>Ph.D., Electrical Engineering, UConn</li>
+        <li><span>2026</span>M.S., Electrical Engineering, UConn</li>
+        <li><span>2023</span>B.S.E., Electrical Engineering, and B.S., Applied Mathematics, UConn. University Honors Laureate, cum laude</li>
+      </ul>
+      <h3>Awards</h3>
+      <ul class="when">
+        <li><span>2026</span>UConn Doctoral Student Summer Fellowship for Advanced Graduate Students</li>
+        <li><span>2026</span><div><a href="https://www.linkedin.com/posts/spie_spieds-activity-7455065825830412288-xdi4">Poster highlighted by SPIE</a> at Defense + Security</div></li>
+        <li><span>2023 to 2025</span>GE Graduate Fellowship</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band deep" id="contact">
+  <h2>Contact</h2>
+  <p class="mail"><a href="mailto:gregory.aschenbrenner@uconn.edu">gregory.aschenbrenner<wbr>@uconn.edu</a></p>
+  <p class="links"><a href="https://github.com/gaschenb">GitHub</a><a href="https://scholar.google.com/citations?user=0vqN76YAAAAJ">Google Scholar</a><a href="https://www.linkedin.com/in/gregory-aschenbrenner-ab9751266/">LinkedIn</a><a href="cv.pdf">CV</a></p>
+</footer>
+<script src="vendor/katex/katex.min.js"></script>
+<script src="content.js"></script>
+<script src="demos/lab.js"></script>
+<script src="demos/planner.js"></script>
+<script src="demos/speckle.js"></script>
+<script src="demos/signal.js"></script>
+<script src="demos/restore.js"></script>
+<script src="demos/array.js"></script>
+<script src="demos/wave.js"></script>
+<script src="demos/pillars.js"></script>
+</body>
+</html>
